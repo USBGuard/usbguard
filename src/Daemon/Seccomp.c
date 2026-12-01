@@ -105,11 +105,12 @@ bool setupSeccompWhitelist(void)
   ret |= seccomp_rule_add(ctx,
     SCMP_ACT_ALLOW,
     SCMP_SYS(socket),
-    1,
+    2,
     SCMP_A0(SCMP_CMP_EQ, PF_LOCAL),
-    SCMP_A1(SCMP_CMP_MASKED_EQ, SOCK_STREAM, SOCK_STREAM));
+    /* SOCK_STREAM only, ignoring the SOCK_CLOEXEC and SOCK_NONBLOCK flags */
+    SCMP_A1(SCMP_CMP_MASKED_EQ, (uint32_t)~(SOCK_CLOEXEC | SOCK_NONBLOCK), SOCK_STREAM));
   ret |= seccomp_rule_add(
-    ctx, SCMP_ACT_ALLOW, SCMP_SYS(socket), 1, SCMP_A0(SCMP_CMP_EQ, PF_NETLINK), SCMP_A2(SCMP_CMP_EQ, NETLINK_KOBJECT_UEVENT));
+    ctx, SCMP_ACT_ALLOW, SCMP_SYS(socket), 2, SCMP_A0(SCMP_CMP_EQ, PF_NETLINK), SCMP_A2(SCMP_CMP_EQ, NETLINK_KOBJECT_UEVENT));
   ret |= seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(bind), 0);
   ret |= seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(accept), 0);
   ret |= seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(listen), 0);
