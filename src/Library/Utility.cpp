@@ -96,7 +96,7 @@ namespace usbguard
 
           case 'x': {
             /* hexadecimal representation of a byte \xHH */
-            if (std::distance(string_escaped.end(), it) >= 2) {
+            if (std::distance(it, string_escaped.cend()) < 3) {
               throw std::runtime_error("Invalid escape sequence");
             }
 
