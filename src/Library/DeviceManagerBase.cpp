@@ -169,7 +169,7 @@ namespace usbguard
         "UEvent device manager", setsockopt(socket_fd, SOL_SOCKET, SO_RCVBUF, &rcvbuf_max, sizeof rcvbuf_max) != 0);
       struct sockaddr_nl sa = {};
       sa.nl_family = AF_NETLINK;
-      sa.nl_pid = getpid();
+      sa.nl_pid = 0; // the PID can be in use, let the kernel pick
       sa.nl_groups = -1;
       USBGUARD_SYSCALL_THROW("UEvent device manager", bind(socket_fd, reinterpret_cast<const sockaddr*>(&sa), sizeof sa) != 0);
     } catch (...) {
